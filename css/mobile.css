@@ -1,0 +1,60 @@
+/*
+  نسخة الجوال (Mobile) — Overrides فقط
+  تُفعَّل عند وجود class="mobile" على <body>
+*/
+
+body.mobile{ font-size:16px; }
+
+/* Topbar: صفوف منظمة بدل تشتت الأيقونات */
+body.mobile .topbar{
+  position: sticky;
+  top: 0;
+  padding: 8px 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+body.mobile .brand{ gap:8px; }
+body.mobile .brandTitle{ font-size:14px; line-height:1.35; }
+body.mobile .brandSub{ display:none; }
+
+body.mobile .controls{
+  width:100%;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:8px;
+  align-items:stretch;
+}
+
+/* اجعل كل زر بعرض العمود */
+body.mobile .controls .btn,
+body.mobile .controls .step{
+  width:100%;
+  justify-content:center;
+  text-align:center;
+}
+
+body.mobile .btn{
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+
+/* ترتيب العناصر داخل Grid */
+body.mobile #stepLabel{ grid-column: 1 / -1; }
+body.mobile #homeBtn{ grid-column: 1; }
+body.mobile #prevBtn{ grid-column: 1; }
+body.mobile #nextBtn{ grid-column: 2; }
+body.mobile #modeBtn{ grid-column: 1; }
+body.mobile #fsBtn{ grid-column: 2; }
+body.mobile #arBtn{ grid-column: 1 / -1; }
+body.mobile #soundBtn{ grid-column: 1 / -1; }
+
+/* تحسينات عامة للجوال */
+@media (max-width: 600px){
+  body.mobile .deck{ margin-top:12px; }
+  body.mobile .slideHeader h2{ font-size:28px; }
+  body.mobile .homeTitle{ font-size:24px; line-height:1.4; }
+  body.mobile .homeSub{ font-size:14px; line-height:1.7; }
+}

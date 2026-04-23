@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+
+<title>هندسة الميقات — AR Cinematic</title>
+
+<!-- A-Frame -->
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+
+<!-- AR.js -->
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.2/aframe/build/aframe-ar.js"></script>
+
+<style>
+body {
+margin:0;
+overflow:hidden;
+background:#000;
+font-family:Arial, sans-serif;
+}
+
+#startScreen{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+z-index:9999;
+color:white;
+text-align:center;
+}
+
+#startBtn{
+margin-top:20px;
+padding:14px 26px;
+font-size:18px;
+background:#D4AF37;
+border:none;
+border-radius:12px;
+font-weight:bold;
+}
+
+#uiPanel{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+background:#ffffffee;
+padding:15px;
+display:flex;
+justify-content:space-around;
+align-items:center;
+border-top-left-radius:18px;
+border-top-right-radius:18px;
+z-index:999;
+}
+
+.badge{
+background:#eee;
+padding:8px 14px;
+border-radius:20px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة البداية (مطلوبة للآيفون) -->
+<div id="startScreen">
+<h2>هندسة الميقات — AR Cinematic</h2>
+<p>اضغط للبدء وتفعيل الكاميرا</p>
+<button id="startBtn">ابدأ التجربة</button>
+</div>
+
+<!-- مشهد AR -->
+<a-scene
+embedded
+arjs="sourceType: webcam; debugUIEnabled: false;"
+vr-mode-ui="enabled: false"
+renderer="logarithmicDepthBuffer: true;"
+>
+
+<!-- Hiro Marker -->
+<a-marker preset="hiro">
+
+<!-- أرضية -->
+<a-plane rotation="-90 0 0"
+width="3"
+height="3"
+color="#222"
+shadow="receive: true">
+</a-plane>
+
+<!-- برج -->
+<a-box
+position="0 0.75 0"
+depth="0.5"
+height="1.5"
+width="0.5"
+color="#5A0019"
+shadow>
+</a-box>
+
+<!-- الشمس -->
+<a-sphere
+position="1.2 1.5 -0.5"
+radius="0.25"
+color="#FFD700"
+emissive="#FFD700">
+</a-sphere>
+
+<!-- ضوء -->
+<a-light type="point" color="#FFD700" intensity="2" position="1.2 1.5 -0.5"></a-light>
+
+</a-marker>
+
+<!-- كاميرا -->
+<a-entity camera></a-entity>
+
+</a-scene>
+
+<!-- واجهة سفلية -->
+<div id="uiPanel">
+<div class="badge">θ: 45°</div>
+<div class="badge">tan: 1.00</div>
+<div class="badge">s: 1.80م</div>
+</div>
+
+<script>
+
+// زر البدء (مهم جداً للآيفون)
+document.getElementById("startBtn").addEventListener("click", function(){
+document.getElementById("startScreen").style.display="none";
+});
+
+</script>
+
+</body>
+</html>

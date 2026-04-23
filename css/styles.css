@@ -1,0 +1,717 @@
+:root{
+  --maroon:#5A0019;
+  --gold:#D4AF37;
+  --cream:#FCF8EB;
+  --dark:#191919;
+  --card:#ffffffea;
+  --shadow: 0 18px 52px #00000030;
+  --radius: 24px;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Cairo","Tajawal",Arial,sans-serif;
+  color:var(--cream);
+  background: radial-gradient(circle at 20% 15%, #7a0022 0%, #2b000c 55%, #1a0007 100%);
+  overflow-x:hidden;
+  font-size:17px;
+}
+
+/* زخارف */
+.bgPattern{
+  position:fixed; inset:0; z-index:0;
+  pointer-events:none;
+  opacity:.10;
+  background-repeat:repeat;
+  background-size: 360px 360px;
+  background-image:url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'>\
+<rect width='360' height='360' fill='none'/>\
+<g fill='none' stroke='%23D4AF37' stroke-width='2'>\
+<path d='M180 18 L250 70 L342 180 L250 290 L180 342 L110 290 L18 180 L110 70 Z' opacity='0.85'/>\
+<path d='M180 58 L230 95 L302 180 L230 265 L180 302 L130 265 L58 180 L130 95 Z' opacity='0.65'/>\
+<path d='M180 98 L210 120 L262 180 L210 240 L180 262 L150 240 L98 180 L150 120 Z' opacity='0.50'/>\
+<circle cx='180' cy='180' r='16' opacity='0.75'/>\
+</g></svg>");
+}
+
+/* Topbar */
+.topbar{
+  position:sticky; top:0; z-index:10;
+  backdrop-filter: blur(10px);
+  background:#0000002a;
+  border-bottom:1px solid #ffffff1a;
+  padding:10px 14px;
+  display:flex; gap:10px; align-items:center; justify-content:space-between;
+}
+.brand{display:flex; gap:10px; align-items:center}
+.dot{width:12px; height:12px; border-radius:999px; background:var(--gold); box-shadow:0 0 0 4px #d4af3722}
+.brandText{display:flex; flex-direction:column; gap:2px}
+.brandTitle{font-weight:1100; letter-spacing:.2px}
+.brandSub{font-size:12px; opacity:.85; font-weight:900}
+
+.controls{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.btn{
+  border:none; cursor:pointer;
+  padding:10px 14px; border-radius:14px;
+  font-weight:1100;
+  transition:.15s ease;
+  background:#ffffff12; color:var(--cream);
+  border:1px solid #ffffff22;
+  user-select:none;
+}
+.btn.btnLink{display:inline-flex; align-items:center; justify-content:center; text-decoration:none}
+.btn:hover{transform:translateY(-1px); background:#ffffff18}
+.btn.primary{background:var(--gold); color:var(--dark); border-color:transparent}
+.btn.ghost{background:transparent}
+.step{
+  font-weight:1100; opacity:.9;
+  padding:8px 12px; border-radius:999px;
+  border:1px solid #ffffff22; background:#ffffff0d;
+}
+
+/* Presentation Mode */
+body.presentation .topbar{display:none}
+body.presentation{cursor:none}
+
+/* Deck */
+.deck{
+  max-width:1240px;
+  margin: 18px auto 30px;
+  padding: 0 14px;
+  position:relative;
+  z-index:1;
+  min-height: 82vh;
+}
+
+/* Screens */
+.screen{
+  display:none;
+  background: var(--card);
+  color: var(--dark);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border:1px solid #00000012;
+  overflow:hidden;
+  min-height: 78vh;
+}
+.screen.active{display:block}
+
+.slideHeader{
+  padding:18px 18px 12px;
+  border-bottom:1px solid #00000010;
+  background: linear-gradient(90deg, #ffffff, #fff6d6);
+}
+.slideHeader h2{
+  margin:0;
+  font-size:38px;
+  color:var(--maroon);
+  font-weight:1200;
+  line-height:1.15;
+}
+.slideHeader p{
+  margin:10px 0 0;
+  opacity:.88;
+  font-weight:1000;
+  font-size:18px;
+  line-height:1.9;
+  max-width:95ch;
+}
+
+.slideBody{padding:16px 18px 18px}
+
+/* Home */
+.heroHeader{
+  padding:18px;
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:16px;
+}
+@media (max-width: 980px){ .heroHeader{grid-template-columns:1fr} }
+
+.heroLeft h1{margin:0; color:var(--maroon); font-size:40px; font-weight:1200}
+.heroLeft p{margin:10px 0 0; color:#111; opacity:.86; font-weight:1000; line-height:2}
+.miniRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+.badge{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#00000008;
+  border:1px solid #00000010;
+  font-weight:1200;
+}
+.heroButtons{margin-top:12px; display:flex; gap:10px; flex-wrap:wrap}
+
+.qatarCard{
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid #00000012;
+  position:relative;
+  background:#fff;
+}
+.qatarCard img{width:100%; height:100%; max-height:260px; object-fit:cover; display:block}
+.qatarOverlay{
+  position:absolute; inset:auto 12px 12px 12px;
+  background:#ffffffde;
+  border:1px solid #00000018;
+  border-radius:16px;
+  padding:10px 12px;
+}
+.qatarTitle{font-weight:1250}
+.qatarSub{opacity:.85; font-weight:1000; margin-top:4px; line-height:1.6}
+
+.mindWrap{
+  position:relative;
+  margin:10px 18px 18px;
+  height:520px;
+  border-radius:18px;
+  border:1px solid #00000012;
+  background: radial-gradient(circle at 20% 20%, #fff7db 0%, #ffffff 65%);
+  overflow:hidden;
+}
+.mindLines{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+}
+.mindLines path{
+  fill:none;
+  stroke:#5A0019;
+  stroke-width:5;
+  opacity:.22;
+}
+
+.node{
+  position:absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  transform: translate(-50%,-50%);
+  width: 220px;
+  padding:14px;
+  border-radius:18px;
+  background:#ffffff;
+  border:1px solid #00000012;
+  box-shadow:0 14px 40px #00000018;
+  cursor:pointer;
+  transition:.15s ease;
+}
+.node:hover{transform: translate(-50%,-50%) scale(1.03)}
+.node.center{
+  width:260px;
+  background: linear-gradient(180deg, #fff, #fff6d6);
+  border:2px solid var(--gold);
+}
+.nodeTitle{font-weight:1250; color:var(--maroon); font-size:20px}
+.nodeSub{margin-top:6px; opacity:.85; font-weight:1000}
+
+.footerHint{
+  margin:0 18px 18px;
+  font-size:13px;
+  opacity:.8;
+  font-weight:1100;
+}
+
+/* Layout helpers */
+.grid2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:16px;
+}
+@media (max-width: 980px){ .grid2{grid-template-columns:1fr} }
+
+.simGrid{
+  display:grid;
+  grid-template-columns: 1.25fr .75fr;
+  gap:16px;
+}
+@media (max-width: 980px){ .simGrid{grid-template-columns:1fr} }
+
+.card{
+  background:#fff;
+  border:1px solid #00000010;
+  border-radius:18px;
+  padding:14px;
+}
+.card h3{
+  margin:0 0 10px;
+  color:var(--maroon);
+  font-weight:1200;
+  font-size:21px;
+}
+.para{opacity:.86; line-height:2.05; font-weight:950; font-size:17px}
+.list{
+  margin:0;
+  padding:0 18px 0 0;
+  line-height:2.1;
+  font-weight:1000;
+  opacity:.88;
+}
+.list li{margin:6px 0}
+
+.chips{display:flex; gap:10px; flex-wrap:wrap}
+.chip{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#00000008;
+  border:1px solid #00000010;
+  font-weight:1200;
+}
+.note{
+  margin-top:10px;
+  font-size:13px;
+  opacity:.78;
+  font-weight:1100;
+  line-height:1.8;
+}
+
+.canvasWrap{
+  background: radial-gradient(circle at 25% 20%, #fff7db 0%, #ffffff 65%);
+  border-radius:18px;
+  border:1px solid #00000012;
+  overflow:hidden;
+  position:relative;
+}
+canvas{display:block; width:100%; height:auto}
+.hint{
+  position:absolute; bottom:10px; left:10px;
+  background:#ffffffd8; color:#000;
+  padding:6px 10px; border-radius:12px;
+  border:1px solid #00000012;
+  font-size:13px;
+  font-weight:1100;
+}
+
+.controlsBlock{margin-top:14px}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.pill{
+  padding:8px 12px;
+  border-radius:999px;
+  background:#00000008;
+  border:1px solid #00000010;
+  font-weight:1200;
+  font-size:16px;
+}
+input[type="range"]{width:100%}
+
+.kpiRow{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+  margin-top:12px;
+}
+@media (max-width: 650px){.kpiRow{grid-template-columns:1fr}}
+.kpiBox{
+  background:#00000006;
+  border:1px solid #00000010;
+  border-radius:16px;
+  padding:12px;
+}
+.kpiBox .k{opacity:.75; font-weight:1100}
+.kpiBox .v{margin-top:4px; font-size:22px; font-weight:1250}
+.kpiBox .v.small{font-size:16px}
+
+.tbl{
+  width:100%;
+  border-collapse:collapse;
+  border:1px solid #00000012;
+  border-radius:14px;
+  overflow:hidden;
+}
+.tbl th,.tbl td{
+  padding:10px;
+  border-bottom:1px solid #00000010;
+  text-align:center;
+  font-weight:1100;
+  font-size:16px;
+}
+.tbl th{background:#00000008; color:var(--maroon)}
+.tbl tr:last-child td{border-bottom:none}
+.mutedCell{opacity:.7; font-weight:1000}
+
+/* Ayah */
+.ayahCard{
+  border-radius:20px;
+  padding:16px;
+  background: linear-gradient(180deg, #fff, #fff6d6);
+  border: 2px solid #D4AF37;
+  box-shadow: 0 10px 30px #0000001f;
+  position:relative;
+  overflow:hidden;
+}
+.ayahCard::before{
+  content:"";
+  position:absolute; inset:-40px;
+  background: radial-gradient(circle at 20% 20%, #D4AF3720, transparent 60%),
+              radial-gradient(circle at 80% 40%, #5A001918, transparent 55%);
+  transform: rotate(8deg);
+}
+.ayahTop{position:relative; font-weight:1200; color:#5A0019; margin-bottom:10px}
+.ayahText{
+  position:relative;
+  font-weight:1250;
+  font-size:24px;
+  line-height:2.15;
+  text-align:center;
+  color:#191919;
+  padding:12px 8px;
+  border-radius:16px;
+  background:#ffffffc0;
+  border:1px solid #00000010;
+}
+.ayahNote{
+  position:relative;
+  margin-top:10px;
+  font-weight:1000;
+  opacity:.88;
+  line-height:1.95;
+<style>
+/* ========== Mindmap Hero (مثل الصورة) ========== */
+:root{
+  --q-maroon:#5A0019;
+  --q-gold:#D4AF37;
+  --q-cream:#FCF8EB;
+  --paper1:#f7f0db;
+  --paper2:#efe1bf;
+  --ink:#1b1b1b;
+}
+
+.mindHero{
+  position:relative;
+  min-height:72vh;
+  border-radius:24px;
+  overflow:hidden;
+  border:1px solid #00000018;
+  box-shadow: 0 18px 52px #00000024;
+  background:
+    radial-gradient(circle at 50% 20%, #ffffffc8 0%, #ffffff00 55%),
+    radial-gradient(circle at 15% 30%, #d4af3722 0%, transparent 55%),
+    radial-gradient(circle at 85% 30%, #5a00191a 0%, transparent 55%),
+    linear-gradient(180deg, var(--paper1), var(--paper2));
+}
+
+.mindHero::before{
+  /* خامة ورق/مخطوطة */
+  content:"";
+  position:absolute; inset:0;
+  background-image:
+    radial-gradient(#00000008 1px, transparent 1px),
+    radial-gradient(#00000006 1px, transparent 1px);
+  background-size: 22px 22px, 28px 28px;
+  background-position: 0 0, 9px 11px;
+  opacity:.55;
+  pointer-events:none;
+}
+
+.mindFrame{
+  position:absolute; inset:10px;
+  border-radius:22px;
+  pointer-events:none;
+  border:2px solid #d4af3750;
+  box-shadow: inset 0 0 0 6px #ffffff66;
+}
+
+.mindRosette{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.18;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size: 78% auto;
+  /* وردة/زخرفة دائرية SVG */
+  background-image:url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'>\
+<g fill='none' stroke='%235A0019' stroke-width='3' opacity='0.85'>\
+<circle cx='400' cy='400' r='310'/>\
+<circle cx='400' cy='400' r='270'/>\
+<circle cx='400' cy='400' r='235'/>\
+<path d='M400 115 L450 170 L520 190 L480 250 L485 325 L400 290 L315 325 L320 250 L280 190 L350 170 Z'/>\
+<path d='M400 685 L450 630 L520 610 L480 550 L485 475 L400 510 L315 475 L320 550 L280 610 L350 630 Z'/>\
+<path d='M115 400 L170 350 L190 280 L250 320 L325 315 L290 400 L325 485 L250 480 L190 520 L170 450 Z'/>\
+<path d='M685 400 L630 350 L610 280 L550 320 L475 315 L510 400 L475 485 L550 480 L610 520 L630 450 Z'/>\
+</g>\
+</svg>");
+}
+
+.mindCenter{
+  position:absolute;
+  left:50%; top:46%;
+  transform:translate(-50%,-50%);
+  width:min(520px, 78vw);
+  aspect-ratio:1/1;
+  border-radius:999px;
+  background:
+    radial-gradient(circle at 30% 25%, #ffffff, #ffffffc0 55%, #ffffff00 85%),
+    linear-gradient(180deg, #ffffffc8, #ffffff98);
+  border:3px solid #d4af37;
+  box-shadow:
+    0 18px 48px #00000022,
+    inset 0 0 0 10px #d4af3720;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:24px;
+}
+
+.mindTitle{
+  color:var(--q-maroon);
+  font-weight:1200;
+  line-height:1.25;
+  font-size:38px;
+}
+.mindSub{
+  margin-top:10px;
+  color:#1b1b1b;
+  opacity:.86;
+  font-weight:1000;
+  line-height:1.9;
+  font-size:16px;
+}
+
+/* هلال ذهبي */
+.mindCrescent{
+  position:absolute;
+  width:260px; height:260px;
+  border-radius:999px;
+  box-shadow: inset -42px 0 0 0 var(--q-gold);
+  transform: translate(-30px, 10px) rotate(-12deg);
+  opacity:.95;
+  filter: drop-shadow(0 10px 18px #00000018);
+}
+
+/* Skyline قطر SVG أسفل */
+.mindSkyline{
+  position:absolute;
+  left:0; right:0; bottom:-4px;
+  height:160px;
+  opacity:.33;
+  background-repeat:no-repeat;
+  background-position:center bottom;
+  background-size: cover;
+  background-image:url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'>\
+<path fill='%235A0019' d='M0 260V185h55v-40h45v40h65v-95h55v95h45v-55h50v55h60v-140h65v140h55v-70h55v70h70v-115h70v115h70v-85h45v85h50v-45h45v45h75v-120h70v120h55v-60h55v60h95V260H0z'/>\
+</svg>");
+}
+
+/* العقد حول المركز */
+.mindNode{
+  position:absolute;
+  width:210px;
+  padding:12px 12px 12px;
+  border-radius:22px;
+  background:#ffffffde;
+  border:1px solid #00000014;
+  box-shadow:0 14px 36px #00000018;
+  color:var(--ink);
+  cursor:pointer;
+  transition:.18s ease;
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+}
+.mindNode:hover{
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:0 18px 52px #00000022;
+  border-color:#d4af3760;
+}
+
+.nodeIcon{
+  width:52px; height:52px;
+  border-radius:999px;
+  background: radial-gradient(circle at 30% 30%, #fff, #fff0 65%), #d4af3724;
+  border:2px solid #d4af37;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+}
+.nodeIcon svg{width:28px;height:28px;fill:var(--q-maroon)}
+.nodeTitle{
+  font-weight:1200;
+  color:var(--q-maroon);
+  margin:0;
+  font-size:16px;
+  line-height:1.35;
+}
+.nodeText{
+  margin-top:4px;
+  font-weight:950;
+  opacity:.86;
+  font-size:13px;
+  line-height:1.7;
+}
+
+/* توزيع العقد مثل الصورة */
+.n1{ right:22px; top:60px;}
+.n2{ right:22px; top:210px;}
+.n3{ right:22px; bottom:190px;}
+
+.n4{ left:22px; top:60px;}
+.n5{ left:22px; top:210px;}
+.n6{ left:22px; bottom:190px;}
+
+@media (max-width: 980px){
+  .mindNode{width: 92%; left:4% !important; right:auto !important; position:relative; margin:10px auto;}
+  .n1,.n2,.n3,.n4,.n5,.n6{ top:auto; bottom:auto;}
+  .mindCenter{ position:relative; left:auto; top:auto; transform:none; margin:18px auto 12px;}
+  .mindHero{ padding:14px;}
+  .mindSkyline{ height:120px; opacity:.22;}
+  .mindTitle{ font-size:30px;}
+}
+</style>
+}
+
+
+/* === Mindmap Image Home === */
+.homeTitleRow{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-end;
+  margin: 18px 0 14px;
+}
+.homeTitle{margin:0;color:var(--maroon);font-weight:1200;font-size:34px}
+.homeSub{margin:8px 0 0;color:#3b3b3b;opacity:.85;font-weight:900}
+.homeActions{display:flex;gap:10px;flex-wrap:wrap}
+
+.mindmapStage{
+  position:relative;
+  width:100%;
+  height:min(74vh, 720px);
+  background-image: url("../assets/mindmap_bg_custom.jpg");
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  background-color:#fff;
+  border-radius:22px;
+  border:1px solid #00000018;
+  box-shadow: 0 18px 52px rgba(0,0,0,0.22);
+  overflow:hidden;
+}
+.mindmapOverlay{
+  position:absolute;
+  inset:0;
+  z-index:5;
+  pointer-events:none;
+}
+.mmLabelBtn{
+  position:absolute;
+  transform: translate(-50%, -50%);
+  pointer-events:auto;
+  appearance:none;
+  -webkit-appearance:none;
+  border:none;
+  cursor:pointer;
+  user-select:none;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border-radius:18px;
+  background: rgba(252,248,235,0.94);
+  border:2px solid rgba(212,175,55,0.85);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.16);
+  color: var(--maroon);
+  font-weight:1000;
+  font-size:18px;
+  white-space:nowrap;
+}
+.mmLabelBtn:hover{transform:translate(-50%,-50%) scale(1.02)}
+.mmDot{
+  width:10px;height:10px;border-radius:999px;background:var(--gold);
+  box-shadow:0 0 0 6px rgba(212,175,55,0.18);
+}
+.mmLeader{
+  position:absolute;
+  height:3px;
+  background: rgba(212,175,55,0.80);
+  transform-origin: 0 50%;
+  border-radius:999px;
+  pointer-events:none;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+}
+
+.studentBadge{
+  position:absolute;
+  left:50%;
+  bottom:14px;
+  transform: translateX(-50%);
+  z-index:6;
+  max-width:520px;
+  min-width:min(520px, 92vw);
+  padding:12px 14px;
+  border-radius:22px;
+  background: rgba(252,248,235,0.94);
+  border:2px solid rgba(212,175,55,0.80);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.16);
+  text-align:center;
+  color:#191919;
+}
+.sbTitle{font-weight:1200;color:var(--maroon);font-size:20px;margin-bottom:4px}
+.sbLine{font-weight:950;font-size:16px;opacity:.92;line-height:1.6}
+
+@media (max-width: 900px){
+  .homeTitleRow{flex-direction:column;align-items:stretch}
+  .mindmapStage{height:min(78vh, 680px)}
+}
+@media (max-width: 600px){
+  .mindmapStage{height:86vh}
+  .mmLabelBtn{font-size:15px;padding:8px 10px;max-width:46vw;white-space:normal;text-align:center}
+  .studentBadge{min-width:92vw;max-width:92vw}
+  .sbTitle{font-size:18px}
+  .sbLine{font-size:14px}
+}
+
+
+
+/* ===== v16: خلفيات كاملة للهوية القطرية + متحف الفن الإسلامي ===== */
+section.screen[data-index="3"]{
+  position: relative;
+  background: url("../assets/doha_bg.jpg") center/cover no-repeat;
+}
+section.screen[data-index="6"]{
+  position: relative;
+  background: url("../assets/mia_bg.jpg") center/cover no-repeat;
+}
+
+/* طبقة شفافة لتحسين قراءة النص */
+section.screen[data-index="3"]::before,
+section.screen[data-index="6"]::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(180deg, rgba(252,248,235,0.92) 0%, rgba(252,248,235,0.78) 45%, rgba(252,248,235,0.92) 100%);
+  pointer-events:none;
+}
+
+/* اجعل محتوى الشريحة فوق الطبقة */
+section.screen[data-index="3"] > *,
+section.screen[data-index="6"] > *{
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== v17: تحسين الجوال للخريطة ===== */
+@media (max-width: 700px){
+  .mindmapStage{ height: 86vh !important; }
+  .mmLabel{ font-size: 15px !important; padding: 8px 10px !important; }
+  .mmLeader{ opacity: 0.85; }
+}
+
+/* ===== v21 badge أصغر وأسفل ===== */
+.profileBadge{
+  bottom: 2px !important;
+  padding: 8px 10px !important;
+  max-width: 460px !important;
+  min-width: min(460px, 92vw) !important;
+  border-radius: 18px !important;
+}
+.profileBadge .pbLine{ font-size: 14px !important; line-height: 1.6 !important; }
+@media (max-width:700px){
+  .profileBadge{
+    bottom: 0px !important;
+    padding: 8px 10px !important;
+    max-width: 92vw !important;
+    min-width: 92vw !important;
+  }
+}

@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>هندسة الميقات — الحزمة النهائية</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <div class="bgPattern" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div class="brandText">
+        <div class="brandTitle">هندسة الميقات — نسخة المسابقة (MindMap + Simulation + AR)</div>
+        <div class="brandSub">تنقل: ← → أو N/P — وضع العرض: M — ملء الشاشة: F — خروج: ESC</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <span class="step" id="stepLabel">الرئيسية</span>
+
+      <button class="btn ghost" id="homeBtn">الرئيسية</button>
+      <button class="btn" id="prevBtn">السابق (P)</button>
+      <button class="btn primary" id="nextBtn">التالي (N)</button>
+
+      <button class="btn" id="modeBtn">وضع العرض (M)</button>
+      <button class="btn" id="fsBtn">ملء الشاشة (F)</button>
+
+      <button class="btn primary" id="arBtn">🚀 واقع معزز سينمائي</button>
+      <button class="btn" id="soundBtn">الصوت: تشغيل</button>
+
+      <a class="btn btnLink" href="mobile.html" title="فتح نسخة مُحسّنة للجوال">📱 نسخة الجوال</a>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+
+    <!-- HOME: Mind Map -->
+    <section class="screen active" id="homeScreen">
+  <div class="homeTitleRow">
+    <div>
+      <h1 class="homeTitle">الخريطة الذهنية الهندسية لحساب ميقات الإمساك والإفطار</h1>
+      <p class="homeSub">اضغط على العنوان بجوار كل دائرة للانتقال مباشرة إلى القسم المرتبط بها.</p>
+    </div>
+    <div class="homeActions">
+      <button class="btn primary" data-go="slides" data-slide="1">ابدأ العرض</button>
+      <button class="btn" id="demoThetaBtn">🎬 يوم كامل (داخل المحاكاة)</button>
+    </div>
+  </div>
+
+  <div class="mindmapStage" id="mindmapStage" data-bg-w="1600" data-bg-h="882" aria-label="خريطة تفاعلية" data-bg="assets/mindmap_bg_custom.jpg">
+    <div class="mindmapOverlay" id="mindmapOverlay" aria-hidden="false"></div>
+
+    <div class="studentBadge" id="studentBadge" aria-label="">
+      <div class="sbTitle"></div>
+      <div class="sbLine"><b>الطالبة:</b> بيلسان مبارك - صف : سابع 1 </div>
+      <div class="sbLine"><b>المدرسة:</b> فاطمة بنت الوليد بن المغيرة</div>
+    </div>
+  </div>
+</section>
+
+
+    <!-- SLIDE 1 -->
+    <section class="screen" data-screen="slide" data-index="1">
+      <div class="slideHeader">
+        <h2>نبذة المشروع</h2>
+        <p>
+          مشروع تفاعلي يربط “الميقات” بالرياضيات: نستخدم العلاقة <b>tan(θ)=h/s</b> لشرح كيف يتغير <b>طول الظل</b> مع تغيّر زاوية الشمس خلال اليوم،
+          مع إبراز <b>الهوية القطرية</b> بصريًا، وإضافة <b>واقع معزز</b> “يخطف الأنظار”.
+        </p>
+      </div>
+
+      <div class="slideBody grid2">
+        <div class="card">
+          <h3>أهداف</h3>
+          <ul class="list">
+            <li>تحويل مفهوم زاوية الشمس والظل إلى تجربة مرئية.</li>
+            <li>ربط الرياضيات بالتربية الإسلامية وقيمة الدقة في المواقيت.</li>
+            <li>استخدام التقنية (Canvas + AR) لرفع مستوى التعلم.</li>
+            <li>إظهار الهوية القطرية داخل التصميم.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>اختصارات</h3>
+          <div class="chips">
+            <span class="chip">N التالي</span>
+            <span class="chip">P السابق</span>
+            <span class="chip">M وضع العرض</span>
+            <span class="chip">F ملء الشاشة</span>
+            <span class="chip">PNG تصوير</span>
+          </div>
+          <div class="note">
+            أي تغيير للزاوية θ هنا يتم حفظه فورًا (Live) ليظهر في صفحة AR.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="screen" data-screen="slide" data-index="2">
+      <div class="slideHeader">
+        <h2>القانون الرياضي</h2>
+        <p>
+          في مثلث قائم: <b>tan(θ)=المقابل/المجاور</b> → هنا: <b>tan(θ)=h/s</b> وبالتالي <b>s=h/tan(θ)</b>.
+        </p>
+      </div>
+
+      <div class="slideBody grid2">
+        <div class="card">
+          <h3>ماذا يحدث؟</h3>
+          <ul class="list">
+            <li>إذا كانت θ كبيرة (الشمس عالية) → الظل قصير.</li>
+            <li>إذا كانت θ صغيرة (قرب الغروب) → الظل طويل جدًا.</li>
+            <li>هذه الفكرة تساعد على فهم تغيّر الظلال خلال اليوم.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>تطبيق سريع</h3>
+          <div class="kpiRow">
+            <div class="kpiBox">
+              <div class="k">θ</div>
+              <div class="v" id="kTheta">45°</div>
+            </div>
+            <div class="kpiBox">
+              <div class="k">tan(θ)</div>
+              <div class="v" id="kTan">1.000</div>
+            </div>
+            <div class="kpiBox">
+              <div class="k">الظل s</div>
+              <div class="v" id="kShadow">1.80م</div>
+            </div>
+          </div>
+
+          <div class="note">هذه القيم تتحدث تلقائيًا من سلايدر المحاكاة.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="screen" data-screen="slide" data-index="3">
+      <div class="slideHeader">
+        <h2>الهوية القطرية</h2>
+        <p>دمج عناصر بصرية وطنية يوضح ارتباط المشروع ببيئتنا القطرية.</p>
+      </div>
+
+      <div class="slideBody grid2">
+        <div class="card">
+          <h3>عناصر الهوية</h3>
+          <ul class="list">
+            <li>ألوان مستوحاة من علم قطر (Maroon + Gold).</li>
+            <li>بانر صورة: علم قطر + أفق الدوحة.</li>
+            <li>في AR: أفق الدوحة + شعار قطر عائم.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>لماذا مهم؟</h3>
+          <p class="para">
+            لأن المشروع ليس نموذجًا مجردًا فقط، بل تجربة تعليمية مرتبطة بالمكان والهوية وتُعرض بشكل جذاب في مسابقة مدرسية.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Simulation -->
+    <section class="screen" data-screen="slide" data-index="4">
+      <div class="slideHeader">
+        <h2>المحاكاة التفاعلية</h2>
+        <p>الشمس تتحرك يمين→يسار، السماء تتدرج، الظل متدرج واقعي، وتصوير PNG.</p>
+      </div>
+
+      <div class="slideBody simGrid">
+        <div class="card">
+          <h3>الرسم (Canvas)</h3>
+          <div class="canvasWrap">
+            <canvas id="simCanvas" width="980" height="520"></canvas>
+            <div class="hint">حرّك θ ولاحظ الشمس والسماء والظل — ثم جرّب PNG</div>
+          </div>
+
+          <div class="controlsBlock">
+            <div class="row">
+              <label>زاوية الشمس θ:</label>
+              <span class="pill" id="thetaLabel">45°</span>
+            </div>
+            <input id="theta" type="range" min="5" max="80" value="45" />
+
+            <div class="row">
+              <label>ارتفاع الجسم h (متر):</label>
+              <span class="pill" id="hLabel">1.80 م</span>
+            </div>
+            <input id="h" type="range" min="80" max="260" value="180" />
+          </div>
+
+          <div class="kpiRow">
+            <div class="kpiBox"><div class="k">tan(θ)</div><div class="v" id="tanV">1.000</div></div>
+            <div class="kpiBox"><div class="k">الظل s</div><div class="v" id="shadowV">1.80</div></div>
+            <div class="kpiBox"><div class="k">الوصف</div><div class="v small" id="insightV">توازن واضح</div></div>
+          </div>
+
+          <div class="row">
+            <button class="btn primary" id="shotBtn">📸 تصوير المحاكاة (PNG)</button>
+            <button class="btn" id="resetBtn">إعادة ضبط</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>جدول قياسات سريع</h3>
+          <p class="para">
+            اضغط “التقاط” لإضافة صف يثبت العلاقة عمليًا.
+          </p>
+
+          <div class="row">
+            <button class="btn primary" id="snapBtn">التقاط</button>
+            <button class="btn ghost" id="clearTableBtn">مسح الجدول</button>
+          </div>
+
+          <table class="tbl">
+            <thead>
+              <tr><th>θ</th><th>tan(θ)</th><th>h</th><th>s</th></tr>
+            </thead>
+            <tbody id="shotsBody">
+              <tr><td colspan="4" class="mutedCell">اضغط “التقاط” لإضافة صف</td></tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            Live Sync: نفس θ تُرسل تلقائيًا للـ AR عبر <b>localStorage</b>.
+          </div>
+
+          <div class="row">
+            <button class="btn primary" id="openAR2">🚀 افتح AR الآن</button>
+            <button class="btn" id="demoARHint">🎬 جرّب Demo داخل AR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="screen" data-screen="slide" data-index="5">
+      <div class="slideHeader">
+        <h2>مقارنة مبسطة: صيف / شتاء</h2>
+        <p>الفكرة للتوضيح التعليمي: ارتفاع الشمس يختلف فيؤثر على الظل ومدة النهار.</p>
+      </div>
+
+      <div class="slideBody grid2">
+        <div class="card">
+          <h3>مقارنة</h3>
+          <table class="tbl">
+            <thead><tr><th>الفصل</th><th>ارتفاع الشمس (تقريب)</th><th>الأثر</th></tr></thead>
+            <tbody>
+              <tr><td><b>الصيف</b></td><td>≈ 80°</td><td>نهار أطول</td></tr>
+              <tr><td><b>الشتاء</b></td><td>≈ 50°</td><td>نهار أقصر</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>ملاحظة</h3>
+          <p class="para">
+            النموذج هنا تعليمي مبسّط، بينما المواقيت الرسمية تعتمد على حسابات فلكية دقيقة (خط العرض، اليوم من السنة، …).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="screen" data-screen="slide" data-index="6">
+      <div class="slideHeader">
+        <h2>الربط بالتربية الإسلامية</h2>
+        <p>لوحة مزخرفة تربط قيمة الدقة بالمفهوم العلمي.</p>
+      </div>
+
+      <div class="slideBody grid2">
+
+<div class="card" style="border:2px solid rgba(212,175,55,.55); background:rgba(252,248,235,.92);">
+  <h3 style="margin:0 0 8px; color:#5A0019; font-weight:1100;">ما هو الميقات؟</h3>
+  <p class="muted" style="margin:0; font-size:18px; line-height:2;">
+    <b>الميقات هو:</b> الوقت المحدد شرعًا لأداء العبادة ويعتمد على حركة الشمس.
+    <br><br>
+    <b>الربط بالدقة الرياضية:</b> كما أن <b>الدقة في الحساب</b> تعني الوصول للنتيجة الصحيحة دون خطأ،
+    فإن <b>الدقة في المواقيت</b> تعني أداء العبادة في وقتها الصحيح؛ فالدقة في الحساب تعين على الدقة في العبادة.
+  </p>
+</div>
+
+        <div class="card">
+          <h3>لوحة قرآنية</h3>
+          <div class="ayahCard">
+            <div class="ayahTop">قيمة الدقة في المواقيت</div>
+            <div class="ayahText">
+              ﴿ وَكُلُوا وَاشْرَبُوا حَتّىٰ يَتَبَيَّنَ لَكُمُ الخَيْطُ الأَبْيَضُ مِنَ الخَيْطِ الأَسْوَدِ مِنَ الفَجْرِ ﴾
+            </div>
+            <div class="ayahNote">
+              توضح الآية معنى الدقة والانضباط في وقت الفجر، ويُساند المشروع هذا المفهوم بنموذج رياضي مرئي.
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>كيف يكتمل التكامل؟</h3>
+          <ul class="list">
+            <li>رياضيات: tan(θ) وعلاقة الظل.</li>
+            <li>تقنية: Canvas + مزامنة + تصوير.</li>
+            <li>قيم: الدقة والانضباط.</li>
+            <li>هوية قطرية: داخل التصميم وداخل AR.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7 -->
+    <section class="screen" data-screen="slide" data-index="7">
+      <div class="slideHeader">
+        <h2>الواقع المعزز السينمائي</h2>
+        <p>Intro + Lens flare + Fog غروب + أفق الدوحة + شعار قطر + لوحة بيانات + Demo.</p>
+      </div>
+
+      <div class="slideBody grid2">
+
+<div class="card" style="border:2px solid rgba(212,175,55,.55); background:rgba(252,248,235,.92);">
+  <h3 style="margin:0 0 8px; color:#5A0019; font-weight:1100;">ماركر Hiro (للعرض)</h3>
+  <p class="muted" style="margin:0 0 10px;">اطبعيه أو افتحيه على شاشة ثانية، ثم وجّهي كاميرا الهاتف داخل صفحة AR.</p>
+  <img src="assets/hiro.png" alt="Hiro Marker" style="width:240px; max-width:100%; border-radius:12px; border:1px solid #00000022; display:block;">
+</div>
+
+        <div class="card">
+          <h3>ماذا سيشاهد الحكم؟</h3>
+          <ul class="list">
+            <li>برج (لوسيل مبسط 3D) فوق الماركر.</li>
+            <li>الشمس تتحرك والسماء تتغير حسب θ.</li>
+            <li>ظل متدرج + ضباب غروب + Lens flare.</li>
+            <li>شعار قطر عائم + Skyline الدوحة.</li>
+            <li>لوحة بيانات 3D تعرِض θ و s و tan.</li>
+            <li>زر Demo يحاكي يوم كامل.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>تشغيل سريع</h3>
+          <ol class="list">
+            <li>افتح AR من الزر العلوي.</li>
+            <li>اسمح للكاميرا.</li>
+            <li>ضع ورقة Hiro أمام الكاميرا.</li>
+            <li>حرّك θ هنا وشاهد AR يتغير فورًا.</li>
+          </ol>
+
+          <div class="row">
+            <button class="btn primary" id="openAR3">🚀 فتح AR</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8 -->
+    <section class="screen" data-screen="slide" data-index="8">
+      <div class="slideHeader">
+        <h2>التحليل النقدي</h2>
+        <p>حدود النموذج ولماذا يظل ممتازًا تعليميًا.</p>
+      </div>
+
+      <div class="slideBody">
+        <div class="card">
+          <p class="para">
+            النموذج مبسّط لشرح العلاقة بين θ وطول الظل باستخدام tan(θ). في الواقع تتأثر زاوية الشمس بعوامل فلكية
+            (خط العرض، ميل محور الأرض، اليوم من السنة). كما أن المواقيت الرسمية تعتمد على حسابات دقيقة أو الرؤية الشرعية.
+            ومع ذلك، يقدم المشروع قيمة تعليمية قوية بتحويل المفهوم إلى تجربة مرئية قابلة للتجربة والتحليل — ثم يرفعها إلى واقع معزز يخطف الانتباه.
+          </p>
+
+          <div class="row">
+            <button class="btn primary" id="backHome">العودة للرئيسية</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/main.js">
+    // ===== v13: عناوين ثابتة بجانب الدوائر (بدون دوائر ضغط) =====
+    
+function buildMindmapLabels(){
+  const stage = document.querySelector(".mindmapStage");
+  const overlay = document.querySelector(".mindmapOverlay");
+  if(!stage || !overlay) return;
+  overlay.innerHTML = "";
+
+  const imgW = Number(stage.dataset.bgW || 2048);
+  const imgH = Number(stage.dataset.bgH || 1152);
+
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+
+  // contain rect for background-size: contain
+  const imgRatio = imgW / imgH;
+  const stageRatio = W / H;
+  let drawW, drawH;
+  if(imgRatio > stageRatio){ drawW = W; drawH = W / imgRatio; }
+  else { drawH = H; drawW = H * imgRatio; }
+  const offX = (W - drawW) / 2;
+  const offY = (H - drawH) / 2;
+
+  const isMobile = window.innerWidth <= 700;
+
+  // الدوائر (مراكزها كنِسَب داخل الصورة)
+  const items = [
+    { key:"angles",  label:"الهندسة والزوايا",    goto:2,    cx:33.0, cy:19.0, side:"left"  },
+    { key:"islamic", label:"التربية الإسلامية",   goto:6,    cx:72.5, cy:20.0, side:"right" },
+    { key:"tri",     label:"حساب المثلثات",       goto:3,    cx:24.0, cy:46.0, side:"left"  },
+    { key:"day",     label:"مراحل اليوم",         goto:4,    cx:75.5, cy:47.0, side:"right" },
+    { key:"integ",   label:"التكامل بين المواد",  goto:7,    cx:31.0, cy:72.0, side:"left"  },
+    { key:"ar",      label:"الواقع المعزز (AR)",  goto:"AR", cx:74.0, cy:76.0, side:"right" }
+  ];
+
+  function px(p){ return offX + (p/100) * drawW; }
+  function py(p){ return offY + (p/100) * drawH; }
+
+  // مسافة العنوان عن مركز الدائرة (قريبة ومُلاصِقة)
+  const gap = isMobile ? 92 : 120;
+  const lineStart = isMobile ? 42 : 54;
+  const labelPad = 12;
+
+  function clamp(x, y){
+    const minX = offX + labelPad;
+    const maxX = offX + drawW - labelPad;
+    const minY = offY + labelPad;
+    const maxY = offY + drawH - labelPad;
+    return { x: Math.max(minX, Math.min(maxX, x)), y: Math.max(minY, Math.min(maxY, y)) };
+  }
+
+  items.forEach(it=>{
+    const cx = px(it.cx);
+    const cy = py(it.cy);
+
+    let lx = (it.side === "left") ? (cx - gap) : (cx + gap);
+    let ly = cy;
+
+    if(isMobile){
+      const c = clamp(lx, ly);
+      lx = c.x; ly = c.y;
+    }
+
+    // خط الربط (قصير)
+    const line = document.createElement("div");
+    line.className = "mmLeader";
+
+    const x1 = (it.side === "left") ? (cx - lineStart) : (cx + lineStart);
+    const y1 = cy;
+    const x2 = lx;
+    const y2 = ly;
+
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const L = Math.max(20, Math.hypot(dx, dy));
+    const ang = Math.atan2(dy, dx) * 180/Math.PI;
+
+    line.style.left = x1 + "px";
+    line.style.top  = y1 + "px";
+    line.style.width = L + "px";
+    line.style.transform = `rotate(${ang}deg)`;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mmLabel";
+    btn.style.left = lx + "px";
+    btn.style.top  = ly + "px";
+
+    if(it.side === "left"){
+      btn.style.transform = "translate(-100%,-50%)";
+    }else{
+      btn.style.transform = "translate(0,-50%)";
+    }
+
+    if(isMobile){
+      btn.style.maxWidth = "44vw";
+      btn.style.whiteSpace = "normal";
+      btn.style.textAlign = "center";
+    }
+
+    const dot = document.createElement("span");
+    dot.className = "mmDot";
+    const txt = document.createElement("span");
+    txt.textContent = it.label;
+    btn.appendChild(dot);
+    btn.appendChild(txt);
+
+    btn.addEventListener("click", (e)=>{
+      e.preventDefault();
+      e.stopPropagation();
+      if(it.goto === "AR"){ window.location.href = "ar.html"; return; }
+      if(typeof setActiveScreen === "function"){ setActiveScreen(Number(it.goto)); }
+      else if(typeof show === "function"){ show(Math.max(0, Number(it.goto)-1)); }
+    });
+
+    overlay.appendChild(line);
+    overlay.appendChild(btn);
+  });
+}
+
+window.addEventListener("resize", ()=>{ buildMindmapLabels(); });
+});
+
+</script>
+</body>
+</html>
